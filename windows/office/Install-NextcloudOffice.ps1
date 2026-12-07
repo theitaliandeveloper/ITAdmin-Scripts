@@ -128,10 +128,12 @@ try {
 
     Write-Host 'Downloading installer...'
 
-    Invoke-WebRequest `
-        -Uri $Asset.browser_download_url `
-        -OutFile $InstallerPath `
-        -UseBasicParsing
+    Start-BitsTransfer `
+    	-Source $Asset.browser_download_url `
+    	-Destination $InstallerPath `
+    	-DisplayName 'Downloading Nextcloud Office...' `
+    	-Description "Nextcloud Office $Version" `
+    	-Priority Foreground
 
     if (-not (Test-Path $InstallerPath)) {
         throw 'Installer download failed.'
